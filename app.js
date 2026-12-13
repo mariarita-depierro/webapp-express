@@ -1,5 +1,7 @@
 import express from "express";
 import booksRouter from "./routes/books.js";
+import errorsHandler from "./middlewares/errorsHandler.js";
+import notFound from "./middlewares/notFound.js";
 
 // --- SETUP ----
 const app = express();
@@ -14,7 +16,12 @@ app.get("/", (req, res) => {
   res.send("Our Library API Homepage");
 });
 
+// Operations CRUD for books
 app.use("/books", booksRouter);
+
+// Middlewares
+app.use(errorsHandler);
+app.use(notFound);
 
 // Server start
 app.listen(port, () =>
