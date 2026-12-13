@@ -8,3 +8,35 @@ generator client {
 datasource db {
   provider = "mysql"
 }
+
+// Models(tabelle DB)
+
+/**
+ * Definizione del modello Book con i campi id, titolo, descrizione, autore e prezzo.
+ */
+model Book {
+  id          Int      @id @default(autoincrement()) // primary key
+  title       String
+  description String?  @db.Text
+  author      String
+  price       Decimal  @db.Decimal(4, 2)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  // RELAZIONE
+  category   Category @relation(fields: [categoryId], references: [id])
+  categoryId Int // foreign key
+}
+
+// Relazione 1 - N
+// Una categoria può essere assegnata a più libri
+// Un libro può avere una sola categoria
+
+model Category {
+  id        Int      @id @default(autoincrement()) // primary key
+  name      String   @unique @db.VarChar(50)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  // RELAZIONE
+  books     Book[]
+}
