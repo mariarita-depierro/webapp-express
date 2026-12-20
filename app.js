@@ -1,4 +1,5 @@
 import express from "express";
+import cors from "cors";
 import booksRouter from "./routes/books.js";
 import errorsHandler from "./middlewares/errorsHandler.js";
 import notFound from "./middlewares/notFound.js";
@@ -6,6 +7,13 @@ import notFound from "./middlewares/notFound.js";
 // --- SETUP ----
 const app = express();
 const port = process.env.SERVER_PORT || 3000;
+
+// Middleware CORS
+app.use(
+  cors({
+    origin: "http://localhost:5173",
+  }),
+);
 
 // Middleware di setup
 app.use(express.json()); // Abilitazione del body
