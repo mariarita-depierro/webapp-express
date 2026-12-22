@@ -1,6 +1,7 @@
 import express from "express";
 import cors from "cors";
 import booksRouter from "./routes/books.js";
+import categoriesRouter from "./routes/categories.js";
 import errorsHandler from "./middlewares/errorsHandler.js";
 import notFound from "./middlewares/notFound.js";
 
@@ -24,8 +25,9 @@ app.get("/", (req, res) => {
   res.send("Our Library API Homepage");
 });
 
-// Operations CRUD for books
+// Operations CRUD for books and categories
 app.use("/books", booksRouter);
+app.use("/categories", categoriesRouter);
 
 // Middlewares
 app.use(errorsHandler);
